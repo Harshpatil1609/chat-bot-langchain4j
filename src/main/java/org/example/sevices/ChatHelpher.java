@@ -7,6 +7,7 @@ import dev.langchain4j.internal.JsonParsingUtils;
 import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.model.chat.response.ChatResponse;
 import dev.langchain4j.model.openai.OpenAiChatModel;
+import dev.langchain4j.service.AiServices;
 
 import java.awt.*;
 import java.nio.file.Path;
@@ -27,21 +28,22 @@ public class ChatHelpher {
                 .temperature(0.7)
                 .build();
 
-        Path imagePath=Path.of("C:\\Users\\HP\\Pictures\\Camera Roll\\New folder\\WIN_20220529_14_20_24_Pro.jpg");
-
-        ImageContent imageContent=ImageContent.from(
-                imagePath,
-                "image/jpeg"
-        );
-
-
-        UserMessage userMessage = UserMessage.from(
-                TextContent.from(msg),
-                imageContent
-        );
+//        Path imagePath=Path.of("C:\\Users\\HP\\Pictures\\Camera Roll\\New folder\\WIN_20220529_14_20_24_Pro.jpg");
+//
+//        ImageContent imageContent=ImageContent.from(
+//                imagePath,
+//                "image/jpeg"
+//        );
 
 
-        ChatResponse chatResponse=chatModel.chat(userMessage);
-        return chatResponse.aiMessage().text();
+//        UserMessage userMessage = UserMessage.from(
+//                TextContent.from(msg),
+//                imageContent
+//        );
+
+
+        BotAssistant botAssistant= AiServices.create(BotAssistant.class,chatModel);
+
+        return botAssistant.getResponse(msg);
     }
 }
