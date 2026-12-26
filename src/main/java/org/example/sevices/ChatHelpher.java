@@ -1,8 +1,15 @@
 package org.example.sevices;
 
+import dev.langchain4j.data.message.ImageContent;
+import dev.langchain4j.data.message.TextContent;
+import dev.langchain4j.data.message.UserMessage;
 import dev.langchain4j.internal.JsonParsingUtils;
 import dev.langchain4j.model.chat.ChatModel;
+import dev.langchain4j.model.chat.response.ChatResponse;
 import dev.langchain4j.model.openai.OpenAiChatModel;
+
+import java.awt.*;
+import java.nio.file.Path;
 
 public class ChatHelpher {
     public static String getResponse(String msg)
@@ -15,13 +22,26 @@ public class ChatHelpher {
 
         ChatModel chatModel = OpenAiChatModel.builder()
                 .apiKey(key)
-                .modelName("openai/gpt-oss-120b")
+                .modelName("qwen/qwen3.8-27b")
                 .baseUrl("https://api.groq.com/openai/v1")
                 .temperature(0.7)
                 .build();
 
-        String response = chatModel.chat(msg);
+        Path imagePath=Path.of("C:\\Users\\HP\\Pictures\\Camera Roll\\New folder\\WIN_20220529_14_20_24_Pro.jpg");
 
-        return response;
+        ImageContent imageContent=ImageContent.from(
+                imagePath,
+                "image/jpeg"
+        );
+
+
+        UserMessage userMessage = UserMessage.from(
+                TextContent.from(msg),
+                imageContent
+        );
+
+
+        ChatResponse chatResponse=chatModel.chat(userMessage);
+        return chatResponse.aiMessage().text();
     }
 }
